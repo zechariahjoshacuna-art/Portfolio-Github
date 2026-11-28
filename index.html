@@ -1,3 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Portfolio</title>
+  <meta name="description" content="Portfolio of Your Name: selected projects, background, and contact details.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
 :root {
   --paper: #edf0f7;
   --surface: #ffffff;
@@ -191,3 +202,88 @@ main > section {
   html { scroll-behavior: auto; }
   .button { transition: none; }
 }
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to projects</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top">Your Name</a>
+    <nav aria-label="Main">
+      <a href="#work">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>I design and build websites that are simple to use.</h1>
+      <p class="lead">I'm Your Name, a developer based in Gapan, Philippines. I turn rough ideas into fast, readable, accessible web pages.</p>
+      <a class="button" href="#work">See my projects</a>
+    </section>
+
+    <section id="work" class="section">
+      <h2>Projects</h2>
+      <ul class="projects">
+        <li class="project">
+          <div class="project-main">
+            <h3>Project One</h3>
+            <p>A short sentence on what it does and who it helps. Mention the problem you solved.</p>
+          </div>
+          <p class="tags">HTML, CSS, JavaScript</p>
+          <a href="https://github.com/your-username/project-one">View on GitHub</a>
+        </li>
+        <li class="project">
+          <div class="project-main">
+            <h3>Project Two</h3>
+            <p>Describe the result, such as faster load times or a cleaner checkout flow.</p>
+          </div>
+          <p class="tags">Python, Flask</p>
+          <a href="https://github.com/your-username/project-two">View on GitHub</a>
+        </li>
+        <li class="project">
+          <div class="project-main">
+            <h3>Project Three</h3>
+            <p>Explain your role if you worked in a team, and what you built yourself.</p>
+          </div>
+          <p class="tags">React, Node.js</p>
+          <a href="https://github.com/your-username/project-three">View on GitHub</a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="about" class="section about">
+      <h2>About</h2>
+      <div class="about-text">
+        <p>Write two or three sentences about your background: what you studied, what you've built, and what kind of work you want to do next.</p>
+        <p>Add something personal that helps people remember you, like a hobby or what you're learning right now.</p>
+      </div>
+      <div class="skills">
+        <h3>Skills</h3>
+        <ul>
+          <li>HTML and CSS</li>
+          <li>JavaScript</li>
+          <li>Git and GitHub</li>
+          <li>Responsive design</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2>Contact</h2>
+      <p class="lead">Have a project or a job opening? Send me an email and I'll reply within two days.</p>
+      <a class="button" href="mailto:you@example.com">you@example.com</a>
+      <ul class="links">
+        <li><a href="https://github.com/your-username">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/your-username">LinkedIn</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Your Name</p>
+  </footer>
+</body>
+</html>
