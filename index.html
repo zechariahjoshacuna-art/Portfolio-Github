@@ -1,289 +1,1014 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Portfolio</title>
-  <meta name="description" content="Portfolio of Your Name: selected projects, background, and contact details.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <style>
-:root {
-  --paper: #edf0f7;
-  --surface: #ffffff;
-  --ink: #16213a;
-  --muted: #55607a;
-  --line: #c9d0e0;
-  --marigold: #f2b01e;
-  --link: #1d3fd1;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal portfolio of Zechariah Josh C. Acuna, BSIT student specializing in Networking and Security.">
+    <title>Zechariah Josh C. Acuna | Portfolio</title>
 
-  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-  --body: "Newsreader", Georgia, "Times New Roman", serif;
+    <style>
+        /* GENERAL SETTINGS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
 
-  --wrap: 62rem;
-  --pad: clamp(1.25rem, 5vw, 3rem);
-}
+        :root {
+            --background: #0b1220;
+            --secondary: #111c30;
+            --card: #15243b;
+            --blue: #38a5ff;
+            --light-blue: #8acaff;
+            --white: #f5f8ff;
+            --gray: #aab7ca;
+        }
 
-*,
-*::before,
-*::after { box-sizing: border-box; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--white);
+            line-height: 1.7;
+        }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
 
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--body);
-  font-size: 1.1875rem;
-  line-height: 1.65;
-}
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
 
-a { color: var(--link); text-underline-offset: 0.2em; }
-a:hover { color: var(--ink); }
+        section {
+            padding: 100px 0;
+            scroll-margin-top: 75px;
+        }
 
-:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
-}
+        .section-title {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 45px;
+        }
 
-h1, h2, h3 {
-  font-family: var(--display);
-  line-height: 1.1;
-  margin: 0;
-}
+        .section-title span {
+            color: var(--blue);
+        }
 
-p { margin: 0 0 1em; max-width: 60ch; }
+        .subtitle {
+            color: var(--gray);
+            text-align: center;
+            margin-top: -35px;
+            margin-bottom: 40px;
+        }
 
-.skip {
-  position: absolute;
-  left: -999px;
-  top: 0.5rem;
-  background: var(--ink);
-  color: var(--paper);
-  padding: 0.5rem 1rem;
-  z-index: 10;
-}
-.skip:focus { left: 0.5rem; }
+        /* NAVIGATION BAR */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            background: rgba(11, 18, 32, 0.95);
+            border-bottom: 1px solid #24354d;
+            backdrop-filter: blur(10px);
+        }
 
-/* Header */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem var(--pad);
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
-  font-family: var(--display);
-}
+        nav {
+            height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-.brand {
-  font-weight: 800;
-  font-size: 1.125rem;
-  color: var(--ink);
-  text-decoration: none;
-}
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: var(--blue);
+        }
 
-.site-header nav { display: flex; gap: 1.5rem; }
-.site-header nav a {
-  color: var(--ink);
-  font-weight: 500;
-  text-decoration: none;
-}
-.site-header nav a:hover { text-decoration: underline; }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
 
-/* Layout shared by every block */
-main > section {
-  max-width: var(--wrap);
-  margin: 0 auto;
-  padding: 0 var(--pad);
-}
+        .nav-links a {
+            color: var(--gray);
+            font-size: 14px;
+            transition: 0.3s;
+        }
 
-.section { padding-top: 5rem; padding-bottom: 1rem; }
-.section > h2 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  margin-bottom: 1.75rem;
-}
+        .nav-links a:hover {
+            color: var(--blue);
+        }
 
-/* Hero */
-.hero { padding-top: clamp(3.5rem, 12vw, 8rem); }
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
 
-.hero h1 {
-  font-weight: 800;
-  font-size: clamp(2.5rem, 8.5vw, 6rem);
-  letter-spacing: -0.03em;
-  max-width: 14ch;
-  margin-bottom: 1.75rem;
-  background: linear-gradient(transparent 62%, var(--marigold) 62%, var(--marigold) 92%, transparent 92%);
-  display: inline;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
+        /* HOME SECTION */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            background:
+                radial-gradient(circle at 85% 40%, #12345b 0%, transparent 35%),
+                var(--background);
+        }
 
-.hero .lead,
-.contact .lead {
-  font-size: 1.375rem;
-  color: var(--muted);
-  margin-top: 1.75rem;
-}
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
 
-.button {
-  display: inline-block;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 1.0625rem;
-  background: var(--ink);
-  color: var(--paper);
-  padding: 0.85rem 1.5rem;
-  border-radius: 0.25rem;
-  text-decoration: none;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-.button:hover { background: var(--marigold); color: var(--ink); }
+        .hero-text {
+            max-width: 650px;
+        }
 
-/* Projects */
-.projects { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+        .hero-text h4 {
+            color: var(--blue);
+            font-size: 18px;
+            letter-spacing: 3px;
+        }
 
-.project {
-  display: grid;
-  grid-template-columns: 1fr 12rem 9rem;
-  gap: 1.5rem;
-  align-items: baseline;
-  padding: 1.75rem 0;
-  border-bottom: 1px solid var(--line);
-}
+        .hero-text h1 {
+            font-size: clamp(35px, 5vw, 60px);
+            line-height: 1.2;
+            margin: 15px 0;
+        }
 
-.project h3 { font-size: 1.5rem; margin-bottom: 0.4rem; }
-.project p { margin: 0; }
-.project .tags { color: var(--muted); font-size: 1rem; }
-.project > a { font-family: var(--display); font-weight: 500; justify-self: end; }
+        .hero-text h2 {
+            font-size: 25px;
+            color: var(--light-blue);
+            margin-bottom: 20px;
+        }
 
-/* About */
-.about {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 3rem;
-}
-.about > h2 { grid-column: 1 / -1; }
+        .hero-text p {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
 
-.skills h3 { font-size: 1.25rem; margin-bottom: 0.75rem; }
-.skills ul { list-style: none; margin: 0; padding: 0; }
-.skills li { padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+        .hero-image {
+            width: 300px;
+            height: 300px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: 5px solid var(--blue);
+            background: linear-gradient(135deg, #163b65, #2679b8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 85px;
+            font-weight: bold;
+            box-shadow: 0 0 45px rgba(56, 165, 255, 0.2);
+        }
 
-/* Contact */
-.contact { padding-bottom: 5rem; }
-.links { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; gap: 1.5rem; font-family: var(--display); font-weight: 500; }
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: var(--blue);
+            color: #06111f;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: 0.3s;
+            margin-right: 10px;
+        }
 
-/* Footer */
-.site-footer {
-  padding: 1.5rem var(--pad);
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 1rem;
-  text-align: center;
-}
-.site-footer p { margin: 0 auto; }
+        .btn:hover {
+            background: var(--light-blue);
+            transform: translateY(-3px);
+        }
 
-/* Tablet and phone */
-@media (max-width: 760px) {
-  .project { grid-template-columns: 1fr; gap: 0.5rem; }
-  .project > a { justify-self: start; }
-  .about { grid-template-columns: 1fr; }
-  .skills { margin-top: 1.5rem; }
-  .site-header nav { gap: 1rem; }
-}
+        .btn-outline {
+            background: transparent;
+            color: var(--blue);
+            border: 1px solid var(--blue);
+        }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .button { transition: none; }
-}
+        .btn-outline:hover {
+            color: #06111f;
+        }
 
-  </style>
+        /* ABOUT SECTION */
+        #about {
+            background: var(--secondary);
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            color: var(--gray);
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 35px;
+            text-align: left;
+        }
+
+        .info-box {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 3px solid var(--blue);
+        }
+
+        .info-box strong {
+            color: var(--light-blue);
+        }
+
+        /* EDUCATION */
+        .education-card {
+            max-width: 750px;
+            margin: 20px auto;
+            background: var(--card);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid var(--blue);
+        }
+
+        .education-card h3 {
+            color: var(--light-blue);
+            margin-bottom: 8px;
+        }
+
+        .education-card p {
+            color: var(--gray);
+        }
+
+        .year {
+            color: var(--blue);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* SKILLS */
+        #skills {
+            background: var(--secondary);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .skill-card h3 {
+            color: var(--light-blue);
+            margin-bottom: 20px;
+        }
+
+        .skill-card ul {
+            list-style: none;
+        }
+
+        .skill-card li {
+            padding: 9px 0;
+            color: var(--gray);
+            border-bottom: 1px solid #293b54;
+        }
+
+        .skill-card li::before {
+            content: "✓ ";
+            color: var(--blue);
+            font-weight: bold;
+        }
+
+        /* ACHIEVEMENTS */
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .achievement-card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .achievement-card:hover,
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--blue);
+        }
+
+        .achievement-card .symbol {
+            font-size: 35px;
+        }
+
+        .achievement-card h3 {
+            color: var(--light-blue);
+            margin: 10px 0;
+        }
+
+        .achievement-card p {
+            color: var(--gray);
+        }
+
+        /* PROJECTS */
+        #projects {
+            background: var(--secondary);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--card);
+            border: 1px solid #263b57;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .project-image {
+            height: 150px;
+            background: linear-gradient(135deg, #174574, #10223b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-info h3 {
+            color: var(--light-blue);
+            margin-bottom: 8px;
+        }
+
+        .project-info p {
+            color: var(--gray);
+        }
+
+        .project-tag {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: #203e60;
+            color: var(--light-blue);
+            font-size: 12px;
+        }
+
+        /* GOALS */
+        .goals-content {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+            color: var(--gray);
+            font-size: 17px;
+        }
+
+        .goals-content p {
+            margin-bottom: 20px;
+        }
+
+        /* MOTTO */
+        #motto {
+            background: var(--secondary);
+        }
+
+        .motto-box {
+            max-width: 800px;
+            margin: auto;
+            padding: 45px 25px;
+            background: var(--card);
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #294a70;
+        }
+
+        .motto-box h2 {
+            font-size: 28px;
+            color: var(--light-blue);
+            margin-bottom: 15px;
+        }
+
+        .motto-box p {
+            color: var(--gray);
+        }
+
+        /* CONTACT */
+        #contact {
+            background: var(--background);
+        }
+
+        .contact-content {
+            text-align: center;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .contact-content p {
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .contact-links a {
+            padding: 12px 20px;
+            background: var(--card);
+            border: 1px solid #294a70;
+            border-radius: 6px;
+            color: var(--light-blue);
+            transition: 0.3s;
+        }
+
+        .contact-links a:hover {
+            background: var(--blue);
+            color: #06111f;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #070d18;
+            color: var(--gray);
+            border-top: 1px solid #24354d;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: var(--blue);
+        }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 850px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: #111c30;
+                flex-direction: column;
+                padding: 20px 5%;
+                gap: 18px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .hero-image {
+                width: 220px;
+                height: 220px;
+                font-size: 65px;
+            }
+
+            .skills-grid,
+            .project-grid,
+            .achievement-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            section {
+                padding: 75px 0;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h2 {
+                font-size: 21px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .btn {
+                margin: 5px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <a class="skip" href="#work">Skip to projects</a>
 
-  <header class="site-header">
-    <a class="brand" href="#top">Your Name</a>
-    <nav aria-label="Main">
-      <a href="#work">Projects</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">ZJCA.</a>
 
-  <main id="top">
-    <section class="hero">
-      <h1>I design and build websites that are simple to use.</h1>
-      <p class="lead">I'm Your Name, a developer based in Gapan, Philippines. I turn rough ideas into fast, readable, accessible web pages.</p>
-      <a class="button" href="#work">See my projects</a>
+            <button class="menu-btn" id="menuBtn"
+                aria-label="Toggle navigation" aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HOME -->
+    <section id="home">
+        <div class="container hero">
+
+            <div class="hero-text">
+                <h4>HELLO, I'M</h4>
+
+                <h1>Zechariah Josh C. Acuna</h1>
+
+                <h2>Aspiring IT Professional</h2>
+
+                <p>
+                    A first-year Bachelor of Science in Information
+                    Technology student passionate about programming,
+                    computer systems, networking, and technology.
+                    Always learning, improving, and exploring new
+                    opportunities.
+                </p>
+
+                <a href="#about" class="btn">About Me</a>
+                <a href="#contact" class="btn btn-outline">
+                    Contact Me
+                </a>
+            </div>
+
+            <div class="hero-image">
+                ZJ
+            </div>
+
+        </div>
     </section>
 
-    <section id="work" class="section">
-      <h2>Projects</h2>
-      <ul class="projects">
-        <li class="project">
-          <div class="project-main">
-            <h3>Project One</h3>
-            <p>A short sentence on what it does and who it helps. Mention the problem you solved.</p>
-          </div>
-          <p class="tags">HTML, CSS, JavaScript</p>
-          <a href="https://github.com/your-username/project-one">View on GitHub</a>
-        </li>
-        <li class="project">
-          <div class="project-main">
-            <h3>Project Two</h3>
-            <p>Describe the result, such as faster load times or a cleaner checkout flow.</p>
-          </div>
-          <p class="tags">Python, Flask</p>
-          <a href="https://github.com/your-username/project-two">View on GitHub</a>
-        </li>
-        <li class="project">
-          <div class="project-main">
-            <h3>Project Three</h3>
-            <p>Explain your role if you worked in a team, and what you built yourself.</p>
-          </div>
-          <p class="tags">React, Node.js</p>
-          <a href="https://github.com/your-username/project-three">View on GitHub</a>
-        </li>
-      </ul>
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container">
+
+            <h2 class="section-title">About <span>Me</span></h2>
+
+            <div class="about-content">
+
+                <p>
+                    I am Zechariah Josh C. Acuna, a first-year
+                    Bachelor of Science in Information Technology
+                    (BSIT) student at the University of the Cordilleras.
+                </p>
+
+                <p>
+                    I am an enthusiastic and motivated individual
+                    who enjoys learning new things, solving problems,
+                    and exploring the world of technology.
+                </p>
+
+                <p>
+                    I have a strong interest in programming,
+                    computer systems, and networking. I believe
+                    that learning is a continuous process, and I
+                    am always willing to improve my knowledge and
+                    develop new skills.
+                </p>
+
+                <p>
+                    My goal is to become a skilled IT professional
+                    who can use technology to create meaningful
+                    solutions.
+                </p>
+
+                <div class="info-grid">
+
+                    <div class="info-box">
+                        <strong>Full Name:</strong><br>
+                        Zechariah Josh C. Acuna
+                    </div>
+
+                    <div class="info-box">
+                        <strong>Course:</strong><br>
+                        BS Information Technology
+                    </div>
+
+                    <div class="info-box">
+                        <strong>University:</strong><br>
+                        University of the Cordilleras
+                    </div>
+
+                    <div class="info-box">
+                        <strong>Specialization:</strong><br>
+                        Networking and Security
+                    </div>
+
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section id="about" class="section about">
-      <h2>About</h2>
-      <div class="about-text">
-        <p>Write two or three sentences about your background: what you studied, what you've built, and what kind of work you want to do next.</p>
-        <p>Add something personal that helps people remember you, like a hobby or what you're learning right now.</p>
-      </div>
-      <div class="skills">
-        <h3>Skills</h3>
-        <ul>
-          <li>HTML and CSS</li>
-          <li>JavaScript</li>
-          <li>Git and GitHub</li>
-          <li>Responsive design</li>
-        </ul>
-      </div>
+    <!-- EDUCATION -->
+    <section id="education">
+        <div class="container">
+
+            <h2 class="section-title">
+                Educational <span>Background</span>
+            </h2>
+
+            <div class="education-card">
+                <h3>University of the Cordilleras</h3>
+
+                <p>
+                    Bachelor of Science in Information Technology
+                </p>
+
+                <p>First Year Student</p>
+
+                <p>Major: Networking and Security</p>
+
+                <div class="year">2026 – Present</div>
+            </div>
+
+            <div class="education-card">
+                <h3>Benguet National High School</h3>
+
+                <p>Senior High School – STEM Strand</p>
+
+                <p>Graduate</p>
+
+            </div>
+
+        </div>
     </section>
 
-    <section id="contact" class="section contact">
-      <h2>Contact</h2>
-      <p class="lead">Have a project or a job opening? Send me an email and I'll reply within two days.</p>
-      <a class="button" href="mailto:you@example.com">you@example.com</a>
-      <ul class="links">
-        <li><a href="https://github.com/your-username">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/your-username">LinkedIn</a></li>
-      </ul>
-    </section>
-  </main>
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="container">
 
-  <footer class="site-footer">
-    <p>&copy; 2026 Your Name</p>
-  </footer>
+            <h2 class="section-title">My <span>Skills</span></h2>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <h3>Technical Skills</h3>
+
+                    <ul>
+                        <li>Basic Python Programming</li>
+                        <li>Computer Fundamentals</li>
+                        <li>Basic Networking Concepts</li>
+                        <li>Microsoft Office Applications</li>
+                        <li>Problem-Solving</li>
+                        <li>Basic HTML and CSS (Learning)</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Personal Skills</h3>
+
+                    <ul>
+                        <li>Leadership</li>
+                        <li>Teamwork and Collaboration</li>
+                        <li>Time Management</li>
+                        <li>Communication</li>
+                        <li>Adaptability</li>
+                        <li>Critical Thinking</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements">
+        <div class="container">
+
+            <h2 class="section-title">
+                Achievements and <span>Experiences</span>
+            </h2>
+
+            <div class="achievement-grid">
+
+                <div class="achievement-card">
+                    <div class="symbol">🏆</div>
+                    <h3>Academic Excellence</h3>
+                    <p>
+                        Consistent Honors Student from Junior
+                        High School to Senior High School.
+                    </p>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="symbol">♟️</div>
+                    <h3>Chess Club Leadership</h3>
+                    <p>
+                        Former President of the Benguet National
+                        High School Chess Club.
+                    </p>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="symbol">🔬</div>
+                    <h3>Academic Competitions</h3>
+                    <p>
+                        Participated in Science and Mathematics
+                        Month competitions.
+                    </p>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="symbol">🎓</div>
+                    <h3>Varsity Chess Trainee</h3>
+                    <p>
+                        Accepted as a Varsity Chess Trainee
+                        at the University of the Cordilleras.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="container">
+
+            <h2 class="section-title">My <span>Projects</span></h2>
+
+            <p class="subtitle">
+                Some of my projects, activities, and learning experiences.
+            </p>
+
+            <div class="project-grid">
+
+                <div class="project-card">
+                    <div class="project-image">🐾</div>
+
+                    <div class="project-info">
+                        <h3>Pet Simulator Using Classes</h3>
+
+                        <p>
+                            A virtual pet simulator developed
+                            using Python and Object-Oriented
+                            Programming. It allows users to
+                            feed, play with, and rest their pets.
+                        </p>
+
+                        <span class="project-tag">
+                            Python | OOP
+                        </span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">💻</div>
+
+                    <div class="project-info">
+                        <h3>Payroll System</h3>
+
+                        <p>
+                            A basic employee payroll system
+                            using Python functions to process
+                            employee information and calculate
+                            gross income.
+                        </p>
+
+                        <span class="project-tag">
+                            Python | Functions
+                        </span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🌐</div>
+
+                    <div class="project-info">
+                        <h3>Personal Portfolio Website</h3>
+
+                        <p>
+                            A personal website designed to
+                            showcase my background, education,
+                            technical skills, achievements,
+                            and projects.
+                        </p>
+
+                        <span class="project-tag">
+                            HTML | CSS | JavaScript
+                        </span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🔐</div>
+
+                    <div class="project-info">
+                        <h3>Networking and Security Learning</h3>
+
+                        <p>
+                            Exploring computer networking,
+                            cybersecurity fundamentals,
+                            network technologies, and
+                            information security.
+                        </p>
+
+                        <span class="project-tag">
+                            Networking | Cybersecurity
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GOALS -->
+    <section id="goals">
+        <div class="container">
+
+            <h2 class="section-title">
+                Goals and <span>Aspirations</span>
+            </h2>
+
+            <div class="goals-content">
+
+                <p>
+                    My goal is to become a competent and
+                    successful IT professional specializing
+                    in Networking and Security.
+                </p>
+
+                <p>
+                    I want to improve my programming abilities,
+                    gain practical experience, and understand
+                    how computer networks and security systems work.
+                </p>
+
+                <p>
+                    In the future, I aspire to contribute to
+                    technological innovations, develop useful
+                    applications, and help create secure and
+                    reliable digital environments.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MOTTO -->
+    <section id="motto">
+        <div class="container">
+
+            <h2 class="section-title">My <span>Motto</span></h2>
+
+            <div class="motto-box">
+
+                <h2>
+                    "I can do all things through Christ
+                    who strengthens me."
+                </h2>
+
+                <p>Philippians 4:13</p>
+
+                <br>
+
+                <p>
+                    A reminder to remain faithful, determined,
+                    and confident in facing every challenge.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="container">
+
+            <h2 class="section-title">
+                Contact <span>Me</span>
+            </h2>
+
+            <div class="contact-content">
+
+                <p>
+                    I am open to learning opportunities,
+                    collaborations, and meaningful connections
+                    with people who share an interest in technology.
+                </p>
+
+                <div class="contact-links">
+
+                    <!-- REPLACE WITH YOUR ACTUAL EMAIL -->
+                    <a href="mailto:your-email@example.com">
+                        ✉ Email Me
+                    </a>
+
+                    <!-- REPLACE WITH YOUR FACEBOOK PROFILE -->
+                    <a href="https://facebook.com/"
+                       target="_blank" rel="noopener noreferrer">
+                        Facebook
+                    </a>
+
+                    <!-- REPLACE WITH YOUR GITHUB PROFILE -->
+                    <a href="https://github.com/"
+                       target="_blank" rel="noopener noreferrer">
+                        GitHub
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © <span id="year"></span>
+            <span>Zechariah Josh C. Acuna</span>.
+            All Rights Reserved.
+        </p>
+
+        <p>Designed and Developed with HTML, CSS and JavaScript.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // MOBILE NAVIGATION
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+
+            const isOpen = navLinks.classList.contains("active");
+
+            menuBtn.setAttribute("aria-expanded", isOpen);
+            menuBtn.textContent = isOpen ? "✕" : "☰";
+        });
+
+        // CLOSE MENU AFTER CLICKING A LINK
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+                menuBtn.setAttribute("aria-expanded", "false");
+                menuBtn.textContent = "☰";
+            });
+        });
+
+        // AUTOMATIC COPYRIGHT YEAR
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
 </body>
 </html>
