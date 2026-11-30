@@ -6,6 +6,10 @@
   <title>Zechariah Josh C. Acuna – Portfolio</title>
   <meta name="theme-color" content="#08152b">
   <meta name="description" content="Portfolio of Zechariah Josh C. Acuna, BSIT student at the University of the Cordilleras specializing in Networking and Security.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zechariah Josh C. Acuna – Portfolio">
+  <meta property="og:description" content="Portfolio of Zechariah Josh C. Acuna, BSIT student at the University of the Cordilleras specializing in Networking and Security.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308152b'/%3E%3Cpath d='M16 0h16v16H16zM0 16h16v16H0z' fill='%23f2b84b'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
@@ -109,7 +113,7 @@ section[id] {
   padding: 2.5rem 0 3.5rem;
   border-top: 1px solid var(--line);
   display: grid;
-  grid-template-columns: 11rem 1fr;
+  grid-template-columns: 11rem minmax(0, 1fr);
   column-gap: 2rem;
 }
 .strip + section[id] { border-top: 0; }
@@ -167,11 +171,10 @@ blockquote footer { color: var(--muted); font-size: 1rem; }
 }
 
 @media (max-width: 760px) {
-  section[id] { grid-template-columns: 1fr; }
+  section[id] { grid-template-columns: minmax(0, 1fr); }
   section[id] > :not(h2) { grid-column: 1; }
   h2 { margin-bottom: 0.75rem; }
   .two-col { grid-template-columns: 1fr; gap: 1.5rem; }
-  .rows li { grid-template-columns: 1fr; gap: 0.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -198,8 +201,8 @@ blockquote footer { color: var(--muted); font-size: 1rem; }
 .hobby h3 { margin: 1rem 0 0.25rem; }
 .hobby p { margin: 0; color: var(--muted); }
 
-@media (max-width: 760px) {
-  .rows.with-thumb li { grid-template-columns: 1fr; align-items: start; }
+@media (max-width: 960px) {
+  .rows li, .rows.with-thumb li { grid-template-columns: 1fr; gap: 0.25rem; align-items: start; }
   .thumb { width: 100%; max-width: 12rem; margin-bottom: 0.5rem; }
 }
   </style>
@@ -225,7 +228,7 @@ blockquote footer { color: var(--muted); font-size: 1rem; }
     <section class="hero">
       <div class="hero-text">
         <h1><span>Zechariah</span> <span>Josh C.</span> <span>Acuna</span></h1>
-        <p class="lead">First-year BS Information Technology student at the University of the Cordilleras, studying Networking and Security.</p>
+        <p class="lead">First-year BS Information Technology student at the University of the Cordilleras, studying Networking and Security. Former high school chess club president, now a varsity chess trainee.</p>
         <p class="actions">
           <a class="btn" href="#projects">See my projects</a>
           <a class="link" href="mailto:zechariahjoshacuna@gmail.com">Email me</a>
@@ -233,7 +236,7 @@ blockquote footer { color: var(--muted); font-size: 1rem; }
       </div>
 
       <figure class="board">
-        <svg viewBox="0 0 400 400" role="img" aria-label="A chessboard where a knight's route across five squares is drawn as a network of connected nodes">
+        <svg viewBox="0 0 400 400" role="img" aria-label="A chessboard where a knight's route in five hops is drawn as a network of connected nodes">
           <defs>
             <pattern id="sq" width="100" height="100" patternUnits="userSpaceOnUse">
               <rect width="50" height="50" fill="#102548"/>
@@ -270,17 +273,18 @@ blockquote footer { color: var(--muted); font-size: 1rem; }
             <circle cx="325" cy="75" r="15"/>
           </g>
           <g font-size="22" text-anchor="middle" dominant-baseline="central" fill="#f2b84b">
-            <text x="75" y="376">&#9822;</text>
-            <text x="325" y="76">&#9818;</text>
+            <text x="75" y="376">&#9822;&#xFE0E;</text>
+            <text x="325" y="76">&#9818;&#xFE0E;</text>
           </g>
           <g font-size="16" text-anchor="middle" dominant-baseline="central" fill="#7fbaff">
-            <text x="25" y="126">&#9820;</text>
-            <text x="175" y="26">&#9821;</text>
-            <text x="325" y="326">&#9823;</text>
+            <text x="25" y="126">&#9820;&#xFE0E;</text>
+            <text x="175" y="26">&#9821;&#xFE0E;</text>
+            <text x="325" y="326">&#9823;&#xFE0E;</text>
           </g>
 
           <!-- one packet travels the route -->
-          <circle class="packet" r="6" fill="#fff">
+          <circle class="packet" r="6" fill="#fff" opacity="0">
+            <set attributeName="opacity" to="1" begin="0.4s" fill="freeze"/>
             <animateMotion dur="3.6s" begin="0.4s" fill="freeze" calcMode="linear" path="M75 375 L125 275 L225 225 L275 125 L375 175 L325 75"/>
           </circle>
         </svg>
@@ -296,9 +300,7 @@ blockquote footer { color: var(--muted); font-size: 1rem; }
         <p>I am a first-year Bachelor of Science in Information Technology (BSIT) student at the University of the Cordilleras. I enjoy learning new things, solving problems, and exploring the world of technology.</p>
         <p>I have a strong interest in programming, computer systems, and networking. I believe learning is a continuous process, and I am always willing to improve my knowledge and develop new skills. My goal is to become a skilled IT professional who uses technology to create meaningful solutions.</p>
       </div>
-      <!-- To add your photo, save it as images/me.jpg and remove these comment marks:
       <figure class="photo portrait"><img src="images/me.jpg" alt="Zechariah Josh C. Acuna"></figure>
-      -->
     </section>
 
     <section id="education" aria-labelledby="education-title">
