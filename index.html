@@ -4,15 +4,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Personal portfolio of Zechariah Josh Acuna, a BSIT student specializing in Networking and Security.">
-
+    <meta name="description" content="Zechariah Josh Acuna - Personal Portfolio">
     <meta name="author" content="Zechariah Josh Acuna">
 
     <title>Zechariah Josh Acuna | Portfolio</title>
 
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
     <style>
-        /* GENERAL STYLING */
+        /* =========================
+           GLOBAL DESIGN
+        ========================= */
+
+        :root {
+            --background: #080d19;
+            --surface: #111a2b;
+            --surface-light: #17243a;
+            --text: #e5e7eb;
+            --muted: #94a3b8;
+
+            --blue: #60a5fa;
+            --purple: #c084fc;
+            --green: #4ade80;
+            --orange: #fb923c;
+            --pink: #f472b6;
+            --cyan: #22d3ee;
+            --gold: #facc15;
+
+            --border: rgba(148, 163, 184, 0.15);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -21,216 +45,471 @@
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #0b1120;
-            color: #f1f5f9;
-            line-height: 1.7;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
+            overflow-x: hidden;
         }
 
         a {
             text-decoration: none;
         }
 
-        /* HEADER */
+        section {
+            padding: 110px 10%;
+            scroll-margin-top: 70px;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
         header {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            padding: 15px 8%;
-            background-color: rgba(11, 17, 32, 0.97);
+            padding: 16px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            background: rgba(8, 13, 25, 0.92);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
             z-index: 1000;
-            border-bottom: 1px solid #1e293b;
         }
 
         .logo {
-            color: #60a5fa;
-            font-size: 24px;
-            font-weight: bold;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--blue);
+            letter-spacing: 2px;
         }
 
         nav {
             display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
+            align-items: center;
+            gap: 22px;
         }
 
         nav a {
             color: #cbd5e1;
-            font-size: 14px;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: #60a5fa;
-        }
-
-        /* SECTIONS */
-        section {
-            padding: 100px 10%;
-            scroll-margin-top: 65px;
-        }
-
-        /* HOME */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-start;
-        }
-
-        .hero h1 {
-            font-size: clamp(38px, 7vw, 65px);
-            line-height: 1.2;
-        }
-
-        .hero h1 span,
-        .highlight {
-            color: #60a5fa;
-        }
-
-        .hero h2 {
-            margin-top: 15px;
-            color: #cbd5e1;
-            font-size: 22px;
-        }
-
-        .hero p {
-            margin: 20px 0;
-            max-width: 650px;
-            color: #94a3b8;
-        }
-
-        /* BUTTON */
-        .btn {
-            display: inline-block;
-            background-color: #2563eb;
-            color: white;
-            padding: 12px 25px;
-            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
             transition: 0.3s;
         }
 
-        .btn:hover {
-            background-color: #60a5fa;
-            transform: translateY(-3px);
+        nav a:hover {
+            color: var(--blue);
         }
 
-        /* SECTION TITLES */
+        /* =========================
+           HOME SECTION
+        ========================= */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            flex-direction: column;
+
+            background:
+                radial-gradient(circle at 80% 35%, #172c50 0%, transparent 35%),
+                radial-gradient(circle at 10% 90%, #1a1740 0%, transparent 30%),
+                var(--background);
+        }
+
+        .hero-label {
+            color: var(--green);
+            font-size: 13px;
+            letter-spacing: 4px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(38px, 7vw, 75px);
+            font-weight: 800;
+            line-height: 1.2;
+            max-width: 850px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, #60a5fa, #c084fc);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero h2 {
+            margin-top: 20px;
+            color: var(--cyan);
+            font-size: 21px;
+            font-weight: 600;
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: var(--muted);
+            margin: 22px 0 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 28px;
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            color: white;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: 0.3s;
+            box-shadow: 0 5px 25px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(96, 165, 250, 0.4);
+        }
+
+        /* =========================
+           SECTION HEADINGS
+        ========================= */
+
+        .section-label {
+            font-size: 12px;
+            letter-spacing: 4px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
         .section-title {
-            font-size: 32px;
-            margin-bottom: 30px;
-            color: #60a5fa;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 800;
+            margin-bottom: 35px;
         }
 
         .content {
             max-width: 850px;
-            color: #cbd5e1;
+            color: var(--muted);
         }
 
-        .content p {
-            margin-bottom: 15px;
+        /* Individual section colors */
+
+        #about .section-label,
+        #about .section-title {
+            color: var(--blue);
         }
 
-        /* CARDS */
+        #education .section-label,
+        #education .section-title {
+            color: var(--purple);
+        }
+
+        #skills .section-label,
+        #skills .section-title {
+            color: var(--green);
+        }
+
+        #achievements .section-label,
+        #achievements .section-title {
+            color: var(--gold);
+        }
+
+        #projects .section-label,
+        #projects .section-title {
+            color: var(--orange);
+        }
+
+        #hobbies .section-label,
+        #hobbies .section-title {
+            color: var(--pink);
+        }
+
+        #goals .section-label,
+        #goals .section-title {
+            color: var(--cyan);
+        }
+
+        #motto .section-label,
+        #motto .section-title {
+            color: var(--gold);
+        }
+
+        #contact .section-label,
+        #contact .section-title {
+            color: var(--blue);
+        }
+
+        /* =========================
+           CARDS
+        ========================= */
+
         .card-container {
             display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(230px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 24px;
         }
 
         .card {
-            background-color: #111c30;
-            border: 1px solid #24344d;
-            padding: 25px;
-            border-radius: 10px;
-            transition: 0.3s;
+            background: linear-gradient(145deg, #152238, #0e1728);
+            border: 1px solid var(--border);
+            padding: 28px;
+            border-radius: 14px;
+            transition: 0.35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--card-color, var(--blue));
         }
 
         .card:hover {
-            transform: translateY(-5px);
-            border-color: #60a5fa;
+            transform: translateY(-8px);
+            border-color: var(--card-color, var(--blue));
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
         }
 
         .card h3 {
-            color: #60a5fa;
-            margin-bottom: 10px;
+            color: var(--card-color, var(--blue));
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            margin-bottom: 12px;
         }
 
         .card p {
-            color: #94a3b8;
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 6px;
         }
 
-        /* MOTTO */
-        .motto {
-            font-size: 25px;
-            color: #60a5fa;
-            font-style: italic;
+        /* Card accent colors */
+
+        #education .card { --card-color: var(--purple); }
+        #skills .card { --card-color: var(--green); }
+        #achievements .card { --card-color: var(--gold); }
+        #projects .card { --card-color: var(--orange); }
+        #hobbies .card { --card-color: var(--pink); }
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        #about {
+            background: linear-gradient(180deg, #080d19, #101b30);
         }
 
-        /* CONTACT */
-        .contact a {
-            color: #60a5fa;
-            transition: 0.3s;
+        .about-text {
+            font-size: 16px;
+            line-height: 2;
         }
 
-        .contact a:hover {
-            color: white;
-            text-decoration: underline;
+        /* =========================
+           EDUCATION
+        ========================= */
+
+        #education {
+            background: #0c1323;
         }
 
-        /* FOOTER */
-        footer {
+        /* =========================
+           SKILLS
+        ========================= */
+
+        #skills {
+            background: linear-gradient(180deg, #0c1323, #101b25);
+        }
+
+        /* =========================
+           ACHIEVEMENTS
+        ========================= */
+
+        #achievements {
+            background: #0c1323;
+        }
+
+        /* =========================
+           PROJECTS
+        ========================= */
+
+        #projects {
+            background: linear-gradient(180deg, #0c1323, #21180f);
+        }
+
+        /* =========================
+           HOBBIES
+        ========================= */
+
+        #hobbies {
+            background: linear-gradient(180deg, #21180f, #1c1220);
+        }
+
+        /* =========================
+           GOALS
+        ========================= */
+
+        #goals {
+            background: #101b30;
+        }
+
+        .goal-text {
+            border-left: 4px solid var(--cyan);
+            padding: 20px 25px;
+            background: rgba(34, 211, 238, 0.05);
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* =========================
+           MOTTO
+        ========================= */
+
+        #motto {
             text-align: center;
-            padding: 25px;
-            background-color: #070c17;
-            color: #64748b;
-            border-top: 1px solid #1e293b;
+            background: linear-gradient(135deg, #201a0b, #111827);
         }
 
-        /* MOBILE RESPONSIVENESS */
-        @media (max-width: 768px) {
+        .motto {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(22px, 4vw, 35px);
+            color: var(--gold);
+            max-width: 800px;
+            margin: 0 auto 15px;
+        }
 
+        .verse {
+            color: #cbd5e1;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        #contact {
+            background: #0c1323;
+        }
+
+        .contact-card {
+            background: #14213a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            max-width: 550px;
+        }
+
+        .contact-card p {
+            margin-bottom: 15px;
+            color: var(--muted);
+        }
+
+        .contact-card a {
+            color: var(--blue);
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-card a:hover {
+            color: var(--purple);
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            padding: 30px 10%;
+            background: #060a13;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        footer p {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        footer span {
+            color: var(--blue);
+            font-weight: 700;
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================= */
+
+        @media (max-width: 900px) {
             header {
-                position: sticky;
-                flex-direction: column;
-                gap: 12px;
                 padding: 15px 5%;
             }
 
             nav {
-                justify-content: center;
                 gap: 12px;
             }
 
             nav a {
-                font-size: 12px;
+                font-size: 11px;
             }
 
             section {
-                padding: 70px 7%;
-                scroll-margin-top: 20px;
+                padding: 90px 7%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                position: absolute;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 10px 15px;
+            }
+
+            nav a {
+                font-size: 11px;
             }
 
             .hero {
-                min-height: 85vh;
+                padding-top: 150px;
+                min-height: 100vh;
             }
 
             .hero h2 {
-                font-size: 18px;
+                font-size: 17px;
             }
 
-            .section-title {
-                font-size: 27px;
+            .card-container {
+                grid-template-columns: 1fr;
             }
 
-            .motto {
-                font-size: 21px;
+            section {
+                padding: 80px 7%;
+            }
+        }
+
+        /* REDUCE MOTION FOR ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
             }
         }
 
@@ -241,7 +520,8 @@
 
     <!-- HEADER -->
     <header>
-        <div class="logo">ZJCA.</div>
+
+        <a href="#home" class="logo">ZJCA.</a>
 
         <nav aria-label="Main navigation">
             <a href="#home">Home</a>
@@ -253,13 +533,20 @@
             <a href="#hobbies">Hobbies</a>
             <a href="#contact">Contact</a>
         </nav>
+
     </header>
 
     <main>
 
         <!-- HOME -->
         <section class="hero" id="home">
-            <h1>Hello, I'm <span>Zechariah Josh Acuna</span></h1>
+
+            <p class="hero-label">WELCOME TO MY PORTFOLIO</p>
+
+            <h1>
+                Hello, I'm
+                <span>Zechariah Josh Acuna</span>
+            </h1>
 
             <h2>BSIT Student | Aspiring IT Professional</h2>
 
@@ -271,15 +558,19 @@
             </p>
 
             <a href="#about" class="btn">
-                Explore My Portfolio
+                Explore My Portfolio →
             </a>
+
         </section>
 
         <!-- ABOUT -->
         <section id="about">
+
+            <p class="section-label">01 / INTRODUCTION</p>
             <h2 class="section-title">About Me</h2>
 
-            <div class="content">
+            <div class="content about-text">
+
                 <p>
                     I am Zechariah Josh C. Acuña, an Information Technology
                     student at the University of the Cordilleras.
@@ -292,11 +583,15 @@
                     I strive to become a knowledgeable, responsible,
                     and skilled IT professional.
                 </p>
+
             </div>
+
         </section>
 
         <!-- EDUCATION -->
         <section id="education">
+
+            <p class="section-label">02 / ACADEMIC BACKGROUND</p>
             <h2 class="section-title">Education</h2>
 
             <div class="card-container">
@@ -316,10 +611,13 @@
                 </div>
 
             </div>
+
         </section>
 
         <!-- SKILLS -->
         <section id="skills">
+
+            <p class="section-label">03 / WHAT I CAN DO</p>
             <h2 class="section-title">Skills</h2>
 
             <div class="card-container">
@@ -340,10 +638,13 @@
                 </div>
 
             </div>
+
         </section>
 
         <!-- ACHIEVEMENTS -->
         <section id="achievements">
+
+            <p class="section-label">04 / MILESTONES</p>
             <h2 class="section-title">Achievements</h2>
 
             <div class="card-container">
@@ -381,10 +682,13 @@
                 </div>
 
             </div>
+
         </section>
 
         <!-- PROJECTS -->
         <section id="projects">
+
+            <p class="section-label">05 / MY WORK</p>
             <h2 class="section-title">Projects</h2>
 
             <div class="card-container">
@@ -406,42 +710,49 @@
                 </div>
 
             </div>
+
         </section>
 
         <!-- HOBBIES -->
         <section id="hobbies">
+
+            <p class="section-label">06 / BEYOND TECHNOLOGY</p>
             <h2 class="section-title">Hobbies & Interests</h2>
 
             <div class="card-container">
 
                 <div class="card">
-                    <h3>Chess</h3>
+                    <h3>♟ Chess</h3>
                     <p>Playing chess and improving strategic thinking.</p>
                 </div>
 
                 <div class="card">
-                    <h3>Music</h3>
+                    <h3>♫ Music</h3>
                     <p>Playing musical instruments.</p>
                 </div>
 
                 <div class="card">
-                    <h3>Juggling</h3>
+                    <h3>✦ Juggling</h3>
                     <p>Practicing coordination and concentration.</p>
                 </div>
 
                 <div class="card">
-                    <h3>Hiking</h3>
+                    <h3>⌁ Hiking</h3>
                     <p>Exploring nature and enjoying outdoor activities.</p>
                 </div>
 
             </div>
+
         </section>
 
         <!-- GOALS -->
         <section id="goals">
+
+            <p class="section-label">07 / MY FUTURE</p>
             <h2 class="section-title">My Goals</h2>
 
-            <div class="content">
+            <div class="content goal-text">
+
                 <p>
                     My goal is to become a competent IT professional,
                     particularly in Networking and Security. I aim to
@@ -449,25 +760,32 @@
                     technical skills, and continuously learn about
                     emerging technologies.
                 </p>
+
             </div>
+
         </section>
 
         <!-- MOTTO -->
         <section id="motto">
+
+            <p class="section-label">08 / GUIDING PRINCIPLE</p>
             <h2 class="section-title">My Motto</h2>
 
             <p class="motto">
                 "I can do all things through Christ who strengthens me."
             </p>
 
-            <p>— Philippians 4:13</p>
+            <p class="verse">PHILIPPIANS 4:13</p>
+
         </section>
 
         <!-- CONTACT -->
         <section id="contact">
+
+            <p class="section-label">09 / GET IN TOUCH</p>
             <h2 class="section-title">Contact Me</h2>
 
-            <div class="content contact">
+            <div class="contact-card">
 
                 <p>
                     Facebook:
@@ -486,16 +804,19 @@
                 </p>
 
             </div>
+
         </section>
 
     </main>
 
     <!-- FOOTER -->
     <footer>
+
         <p>
-            &copy; 2026 Zechariah Josh Acuna |
-            ZJCA. All Rights Reserved.
+            © 2026 <span>Zechariah Josh Acuna</span>
+            | ZJCA. All Rights Reserved.
         </p>
+
     </footer>
 
 </body>
