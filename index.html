@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal portfolio of Zechariah Josh Acuna, a BSIT student majoring in Networking and Security.">
+    <meta name="description" content="Personal portfolio of Zechariah Josh Acuna">
     <meta name="author" content="Zechariah Josh Acuna">
     <meta name="theme-color" content="#080d19">
 
@@ -13,9 +13,11 @@
     <!-- GOOGLE FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
     <style>
+
         /* =========================
            GLOBAL DESIGN
         ========================= */
@@ -25,6 +27,7 @@
             --surface: #111a2b;
             --text: #e5e7eb;
             --muted: #94a3b8;
+
             --blue: #60a5fa;
             --purple: #c084fc;
             --green: #4ade80;
@@ -32,6 +35,7 @@
             --pink: #f472b6;
             --cyan: #22d3ee;
             --gold: #facc15;
+
             --border: rgba(148, 163, 184, 0.16);
         }
 
@@ -69,12 +73,15 @@
             left: 0;
             width: 100%;
             padding: 15px 8%;
+
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 20px;
+
             background: rgba(8, 13, 25, 0.93);
             backdrop-filter: blur(15px);
+
             border-bottom: 1px solid var(--border);
             z-index: 1000;
         }
@@ -97,20 +104,20 @@
             color: #cbd5e1;
             font-size: 12px;
             font-weight: 600;
-            transition: color .25s;
+            transition: 0.3s;
         }
 
-        nav a:hover,
-        nav a:focus-visible {
+        nav a:hover {
             color: var(--blue);
         }
 
         /* =========================
-           HOME SECTION
+           HOME
         ========================= */
 
         .hero {
             min-height: 100vh;
+
             display: flex;
             justify-content: center;
             align-items: flex-start;
@@ -122,16 +129,12 @@
                 var(--background);
         }
 
-        .hero-label,
-        .section-label {
+        .hero-label {
+            color: var(--green);
             font-size: 12px;
             letter-spacing: 4px;
             font-weight: 800;
-            margin-bottom: 10px;
-        }
-
-        .hero-label {
-            color: var(--green);
+            margin-bottom: 15px;
         }
 
         .hero h1 {
@@ -162,22 +165,33 @@
         .btn {
             display: inline-block;
             padding: 12px 26px;
+
             background: linear-gradient(90deg, #2563eb, #7c3aed);
             color: white;
+
             border-radius: 8px;
             font-weight: 700;
-            transition: .3s;
-            box-shadow: 0 5px 25px rgba(37,99,235,.25);
+
+            transition: 0.3s;
+
+            box-shadow: 0 5px 25px rgba(37, 99, 235, 0.25);
         }
 
         .btn:hover {
             transform: translateY(-4px);
-            box-shadow: 0 8px 30px rgba(96,165,250,.35);
+            box-shadow: 0 8px 30px rgba(96, 165, 250, 0.35);
         }
 
         /* =========================
            SECTION HEADINGS
         ========================= */
+
+        .section-label {
+            font-size: 12px;
+            letter-spacing: 4px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
 
         .section-title {
             font: 800 clamp(28px, 4vw, 38px) 'Montserrat', sans-serif;
@@ -189,11 +203,7 @@
             color: var(--muted);
         }
 
-        .section-label {
-            margin-bottom: 8px;
-        }
-
-        /* DIFFERENT SECTION COLORS */
+        /* INDIVIDUAL SECTION COLORS */
 
         #about .section-label,
         #about .section-title,
@@ -238,7 +248,7 @@
         }
 
         /* =========================
-           ABOUT ME + PROFILE IMAGE
+           ABOUT ME
         ========================= */
 
         #about {
@@ -270,35 +280,47 @@
             margin-bottom: 15px;
         }
 
+        /* PROFILE IMAGE */
+
         .about-image {
             flex: 0 0 340px;
             position: relative;
         }
 
         .about-image::before {
-            content: '';
+            content: "";
+
             position: absolute;
             top: -14px;
             left: 14px;
+
             width: 100%;
             height: 100%;
+
             border: 2px solid var(--blue);
             border-radius: 15px;
+
             z-index: 0;
         }
 
         .about-image img {
             position: relative;
             z-index: 1;
+
             display: block;
+
             width: 100%;
             height: 430px;
+
             object-fit: cover;
             object-position: center 30%;
+
             border-radius: 15px;
             border: 1px solid #334155;
-            box-shadow: 0 15px 40px rgba(0,0,0,.4);
-            transition: transform .35s;
+
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+
+            transition: 0.35s;
         }
 
         .about-image img:hover {
@@ -320,27 +342,35 @@
 
             position: relative;
             overflow: hidden;
+
             padding: 26px;
             border-radius: 14px;
+
             background: linear-gradient(145deg, #152238, #0e1728);
+
             border: 1px solid var(--border);
-            transition: transform .3s, border-color .3s, box-shadow .3s;
+
+            transition: 0.3s;
         }
 
         .card::before {
-            content: '';
+            content: "";
+
             position: absolute;
             top: 0;
             left: 0;
+
             width: 100%;
             height: 3px;
+
             background: var(--card-color);
         }
 
         .card:hover {
             transform: translateY(-7px);
             border-color: var(--card-color);
-            box-shadow: 0 12px 35px rgba(0,0,0,.28);
+
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28);
         }
 
         .card h3 {
@@ -355,7 +385,7 @@
             margin-bottom: 5px;
         }
 
-        /* CARD COLORS */
+        /* CARD ACCENT COLORS */
 
         #education .card {
             --card-color: var(--purple);
@@ -410,7 +440,9 @@
         .goal-text {
             border-left: 4px solid var(--cyan);
             padding: 20px 25px;
-            background: rgba(34,211,238,.05);
+
+            background: rgba(34, 211, 238, 0.05);
+
             border-radius: 0 10px 10px 0;
         }
 
@@ -420,12 +452,15 @@
 
         #motto {
             text-align: center;
+
             background: linear-gradient(135deg, #201a0b, #111827);
         }
 
         .motto {
             font: 600 clamp(22px, 4vw, 35px)/1.5 'Playfair Display', Georgia, serif;
+
             color: var(--gold);
+
             max-width: 800px;
             margin: 0 auto 15px;
         }
@@ -443,8 +478,10 @@
         .contact-card {
             background: #14213a;
             border: 1px solid var(--border);
+
             border-radius: 12px;
             padding: 25px;
+
             max-width: 600px;
         }
 
@@ -470,8 +507,10 @@
 
         footer {
             padding: 28px 10%;
+
             background: #060a13;
             text-align: center;
+
             border-top: 1px solid var(--border);
         }
 
@@ -490,6 +529,7 @@
         ========================= */
 
         @media (max-width: 900px) {
+
             header {
                 padding: 14px 5%;
             }
@@ -516,6 +556,7 @@
         }
 
         @media (max-width: 700px) {
+
             header {
                 position: absolute;
                 flex-direction: column;
@@ -557,11 +598,12 @@
         /* ACCESSIBILITY */
 
         @media (prefers-reduced-motion: reduce) {
+
             *,
             *::before,
             *::after {
                 scroll-behavior: auto !important;
-                transition-duration: .01ms !important;
+                transition-duration: 0.01ms !important;
             }
         }
 
@@ -571,7 +613,7 @@
 <body>
 
     <!-- =========================
-         HEADER / NAVIGATION
+         HEADER
     ========================= -->
 
     <header>
@@ -579,6 +621,7 @@
         <a href="#home" class="logo">ZJCA.</a>
 
         <nav aria-label="Main navigation">
+
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#education">Education</a>
@@ -587,6 +630,7 @@
             <a href="#projects">Projects</a>
             <a href="#hobbies">Hobbies</a>
             <a href="#contact">Contact</a>
+
         </nav>
 
     </header>
@@ -599,14 +643,18 @@
 
         <section class="hero" id="home">
 
-            <p class="hero-label">WELCOME TO MY PORTFOLIO</p>
+            <p class="hero-label">
+                WELCOME TO MY PORTFOLIO
+            </p>
 
             <h1>
                 Hello, I'm
                 <span>Zechariah Josh Acuna</span>
             </h1>
 
-            <h2>BSIT Student | Aspiring IT Professional</h2>
+            <h2>
+                BSIT Student | Aspiring IT Professional
+            </h2>
 
             <p>
                 Welcome to my personal portfolio. This website showcases
@@ -627,15 +675,21 @@
 
         <section id="about">
 
-            <p class="section-label">01 / INTRODUCTION</p>
+            <p class="section-label">
+                01 / INTRODUCTION
+            </p>
 
-            <h2 class="section-title">About Me</h2>
+            <h2 class="section-title">
+                About Me
+            </h2>
 
             <div class="about-container">
 
                 <div class="about-text">
 
-                    <h3>Hello! I'm Zechariah Josh Acuna.</h3>
+                    <h3>
+                        Hello! I'm Zechariah Josh Acuna.
+                    </h3>
 
                     <p>
                         I am an Information Technology student at the
@@ -669,13 +723,14 @@
 
                 </div>
 
-                <!-- YOUR PROFILE PHOTO -->
+                <!-- YOUR ACTUAL GITHUB PHOTO -->
 
                 <div class="about-image">
 
                     <img
-                        src="images/profile.jpg"
+                        src="./04f025fc-a3b2-4e39-9aa5-e00331e137df.jpg"
                         alt="Professional portrait of Zechariah Josh Acuna"
+                        loading="eager"
                     >
 
                 </div>
@@ -690,33 +745,53 @@
 
         <section id="education">
 
-            <p class="section-label">02 / ACADEMIC BACKGROUND</p>
+            <p class="section-label">
+                02 / ACADEMIC BACKGROUND
+            </p>
 
-            <h2 class="section-title">Education</h2>
+            <h2 class="section-title">
+                Education
+            </h2>
 
             <div class="card-container">
 
                 <article class="card">
 
-                    <h3>University of the Cordilleras</h3>
+                    <h3>
+                        University of the Cordilleras
+                    </h3>
 
-                    <p>Bachelor of Science in Information Technology</p>
+                    <p>
+                        Bachelor of Science in Information Technology
+                    </p>
 
-                    <p>Major in Networking and Security</p>
+                    <p>
+                        Major in Networking and Security
+                    </p>
 
-                    <p>First Year | 2026–Present</p>
+                    <p>
+                        First Year | 2026–Present
+                    </p>
 
                 </article>
 
                 <article class="card">
 
-                    <h3>Benguet National High School</h3>
+                    <h3>
+                        Benguet National High School
+                    </h3>
 
-                    <p>Senior High School – STEM Strand</p>
+                    <p>
+                        Senior High School – STEM Strand
+                    </p>
 
-                    <p>Junior High School</p>
+                    <p>
+                        Junior High School
+                    </p>
 
-                    <p>Graduated: 2026</p>
+                    <p>
+                        Graduated: 2026
+                    </p>
 
                 </article>
 
@@ -730,34 +805,37 @@
 
         <section id="skills">
 
-            <p class="section-label">03 / WHAT I CAN DO</p>
+            <p class="section-label">
+                03 / WHAT I CAN DO
+            </p>
 
-            <h2 class="section-title">Skills</h2>
+            <h2 class="section-title">
+                Skills
+            </h2>
 
             <div class="card-container">
 
                 <article class="card">
 
-                    <h3>Technical Skills</h3>
+                    <h3>
+                        Technical Skills
+                    </h3>
 
                     <p>Programming Fundamentals</p>
-
                     <p>Computer Troubleshooting</p>
-
                     <p>Networking Fundamentals</p>
 
                 </article>
 
                 <article class="card">
 
-                    <h3>Personal Skills</h3>
+                    <h3>
+                        Personal Skills
+                    </h3>
 
                     <p>Problem-Solving</p>
-
                     <p>Critical Thinking</p>
-
                     <p>Adaptability</p>
-
                     <p>Teamwork</p>
 
                 </article>
@@ -772,15 +850,21 @@
 
         <section id="achievements">
 
-            <p class="section-label">04 / MILESTONES</p>
+            <p class="section-label">
+                04 / MILESTONES
+            </p>
 
-            <h2 class="section-title">Achievements</h2>
+            <h2 class="section-title">
+                Achievements
+            </h2>
 
             <div class="card-container">
 
                 <article class="card">
 
-                    <h3>Academic Excellence</h3>
+                    <h3>
+                        Academic Excellence
+                    </h3>
 
                     <p>
                         Consistent academic honors from Junior High School
@@ -791,7 +875,9 @@
 
                 <article class="card">
 
-                    <h3>Chess Leadership</h3>
+                    <h3>
+                        Chess Leadership
+                    </h3>
 
                     <p>
                         Former President of the Benguet National High
@@ -802,7 +888,9 @@
 
                 <article class="card">
 
-                    <h3>Chess Development</h3>
+                    <h3>
+                        Chess Development
+                    </h3>
 
                     <p>
                         Accepted as a University of the Cordilleras
@@ -813,7 +901,9 @@
 
                 <article class="card">
 
-                    <h3>Science and Mathematics</h3>
+                    <h3>
+                        Science and Mathematics
+                    </h3>
 
                     <p>
                         Participated and earned awards in various
@@ -832,15 +922,21 @@
 
         <section id="projects">
 
-            <p class="section-label">05 / MY WORK</p>
+            <p class="section-label">
+                05 / MY WORK
+            </p>
 
-            <h2 class="section-title">Projects</h2>
+            <h2 class="section-title">
+                Projects
+            </h2>
 
             <div class="card-container">
 
                 <article class="card">
 
-                    <h3>Python Programming Projects</h3>
+                    <h3>
+                        Python Programming Projects
+                    </h3>
 
                     <p>
                         Academic programming exercises involving functions,
@@ -851,7 +947,9 @@
 
                 <article class="card">
 
-                    <h3>Personal Portfolio</h3>
+                    <h3>
+                        Personal Portfolio
+                    </h3>
 
                     <p>
                         A personal website showcasing my background,
@@ -870,30 +968,54 @@
 
         <section id="hobbies">
 
-            <p class="section-label">06 / BEYOND TECHNOLOGY</p>
+            <p class="section-label">
+                06 / BEYOND TECHNOLOGY
+            </p>
 
-            <h2 class="section-title">Hobbies &amp; Interests</h2>
+            <h2 class="section-title">
+                Hobbies &amp; Interests
+            </h2>
 
             <div class="card-container">
 
                 <article class="card">
+
                     <h3>♟ Chess</h3>
-                    <p>Playing chess and improving strategic thinking.</p>
+
+                    <p>
+                        Playing chess and improving strategic thinking.
+                    </p>
+
                 </article>
 
                 <article class="card">
+
                     <h3>♫ Music</h3>
-                    <p>Playing musical instruments.</p>
+
+                    <p>
+                        Playing musical instruments.
+                    </p>
+
                 </article>
 
                 <article class="card">
+
                     <h3>✦ Juggling</h3>
-                    <p>Practicing coordination and concentration.</p>
+
+                    <p>
+                        Practicing coordination and concentration.
+                    </p>
+
                 </article>
 
                 <article class="card">
+
                     <h3>⌁ Hiking</h3>
-                    <p>Exploring nature and enjoying outdoor activities.</p>
+
+                    <p>
+                        Exploring nature and enjoying outdoor activities.
+                    </p>
+
                 </article>
 
             </div>
@@ -906,9 +1028,13 @@
 
         <section id="goals">
 
-            <p class="section-label">07 / MY FUTURE</p>
+            <p class="section-label">
+                07 / MY FUTURE
+            </p>
 
-            <h2 class="section-title">My Goals</h2>
+            <h2 class="section-title">
+                My Goals
+            </h2>
 
             <div class="content goal-text">
 
@@ -930,15 +1056,21 @@
 
         <section id="motto">
 
-            <p class="section-label">08 / GUIDING PRINCIPLE</p>
-
-            <h2 class="section-title">My Motto</h2>
-
-            <p class="motto">
-                “I can do all things through Christ who strengthens me.”
+            <p class="section-label">
+                08 / GUIDING PRINCIPLE
             </p>
 
-            <p class="verse">PHILIPPIANS 4:13</p>
+            <h2 class="section-title">
+                My Motto
+            </h2>
+
+            <p class="motto">
+                "I can do all things through Christ who strengthens me."
+            </p>
+
+            <p class="verse">
+                PHILIPPIANS 4:13
+            </p>
 
         </section>
 
@@ -948,9 +1080,13 @@
 
         <section id="contact">
 
-            <p class="section-label">09 / GET IN TOUCH</p>
+            <p class="section-label">
+                09 / GET IN TOUCH
+            </p>
 
-            <h2 class="section-title">Contact Me</h2>
+            <h2 class="section-title">
+                Contact Me
+            </h2>
 
             <div class="contact-card">
 
