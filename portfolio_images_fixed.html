@@ -779,7 +779,6 @@ height:3px;
 width:0;
 background:linear-gradient(90deg,var(--blue),var(--purple),var(--cyan));
 z-index:2000;
-box-shadow:0 0 12px rgba(96,165,250,.7);
 }
 
 .back-to-top{
@@ -1258,13 +1257,24 @@ I enjoy playing chess because it helps me develop strategic thinking, patience, 
 </div>
 </div>
 
-<!-- PIANO - REVISED IMAGE PATH -->
+<!-- PIANO - AUTOMATIC IMAGE PATH FALLBACK -->
 
 <div class="card hobby-card">
 
-<img src="images/music.jpg"
+<img
+src="music.jpg"
 alt="Playing piano"
-class="hobby-image">
+class="hobby-image"
+loading="lazy"
+onerror="
+if(this.dataset.try===undefined){
+this.dataset.try='1';
+this.src='./images/music.jpg';
+}else if(this.dataset.try==='1'){
+this.dataset.try='2';
+this.src='../music.jpg';
+}
+">
 
 <div class="hobby-content">
 
