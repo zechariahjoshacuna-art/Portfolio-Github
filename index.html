@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Zechariah Josh Acuna - Personal Portfolio">
+    <meta name="description" content="Personal portfolio of Zechariah Josh Acuna, a BSIT student majoring in Networking and Security.">
     <meta name="author" content="Zechariah Josh Acuna">
+    <meta name="theme-color" content="#080d19">
 
     <title>Zechariah Josh Acuna | Portfolio</title>
 
@@ -22,10 +23,8 @@
         :root {
             --background: #080d19;
             --surface: #111a2b;
-            --surface-light: #17243a;
             --text: #e5e7eb;
             --muted: #94a3b8;
-
             --blue: #60a5fa;
             --purple: #c084fc;
             --green: #4ade80;
@@ -33,8 +32,7 @@
             --pink: #f472b6;
             --cyan: #22d3ee;
             --gold: #facc15;
-
-            --border: rgba(148, 163, 184, 0.15);
+            --border: rgba(148, 163, 184, 0.16);
         }
 
         * {
@@ -47,7 +45,7 @@
         body {
             background: var(--background);
             color: var(--text);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', Arial, sans-serif;
             line-height: 1.8;
             overflow-x: hidden;
         }
@@ -57,8 +55,8 @@
         }
 
         section {
-            padding: 110px 10%;
-            scroll-margin-top: 70px;
+            padding: 105px 10%;
+            scroll-margin-top: 75px;
         }
 
         /* =========================
@@ -70,38 +68,40 @@
             top: 0;
             left: 0;
             width: 100%;
-            padding: 16px 8%;
+            padding: 15px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(8, 13, 25, 0.92);
+            gap: 20px;
+            background: rgba(8, 13, 25, 0.93);
             backdrop-filter: blur(15px);
             border-bottom: 1px solid var(--border);
             z-index: 1000;
         }
 
         .logo {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 26px;
-            font-weight: 800;
             color: var(--blue);
+            font: 800 26px 'Montserrat', sans-serif;
             letter-spacing: 2px;
+            white-space: nowrap;
         }
 
         nav {
             display: flex;
             align-items: center;
-            gap: 22px;
+            flex-wrap: wrap;
+            gap: 17px;
         }
 
         nav a {
             color: #cbd5e1;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
-            transition: 0.3s;
+            transition: color .25s;
         }
 
-        nav a:hover {
+        nav a:hover,
+        nav a:focus-visible {
             color: var(--blue);
         }
 
@@ -122,20 +122,21 @@
                 var(--background);
         }
 
+        .hero-label,
+        .section-label {
+            font-size: 12px;
+            letter-spacing: 4px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
         .hero-label {
             color: var(--green);
-            font-size: 13px;
-            letter-spacing: 4px;
-            font-weight: 700;
-            margin-bottom: 20px;
         }
 
         .hero h1 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(38px, 7vw, 75px);
-            font-weight: 800;
-            line-height: 1.2;
-            max-width: 850px;
+            font: 800 clamp(38px, 7vw, 75px)/1.2 'Montserrat', sans-serif;
+            max-width: 900px;
         }
 
         .hero h1 span {
@@ -160,36 +161,27 @@
 
         .btn {
             display: inline-block;
-            padding: 13px 28px;
+            padding: 12px 26px;
             background: linear-gradient(90deg, #2563eb, #7c3aed);
             color: white;
             border-radius: 8px;
             font-weight: 700;
-            transition: 0.3s;
-            box-shadow: 0 5px 25px rgba(37, 99, 235, 0.25);
+            transition: .3s;
+            box-shadow: 0 5px 25px rgba(37,99,235,.25);
         }
 
         .btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 30px rgba(96, 165, 250, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(96,165,250,.35);
         }
 
         /* =========================
            SECTION HEADINGS
         ========================= */
 
-        .section-label {
-            font-size: 12px;
-            letter-spacing: 4px;
-            font-weight: 800;
-            margin-bottom: 8px;
-        }
-
         .section-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(28px, 4vw, 38px);
-            font-weight: 800;
-            margin-bottom: 35px;
+            font: 800 clamp(28px, 4vw, 38px) 'Montserrat', sans-serif;
+            margin-bottom: 32px;
         }
 
         .content {
@@ -197,10 +189,16 @@
             color: var(--muted);
         }
 
-        /* Individual section colors */
+        .section-label {
+            margin-bottom: 8px;
+        }
+
+        /* DIFFERENT SECTION COLORS */
 
         #about .section-label,
-        #about .section-title {
+        #about .section-title,
+        #contact .section-label,
+        #contact .section-title {
             color: var(--blue);
         }
 
@@ -239,9 +237,72 @@
             color: var(--gold);
         }
 
-        #contact .section-label,
-        #contact .section-title {
+        /* =========================
+           ABOUT ME + PROFILE IMAGE
+        ========================= */
+
+        #about {
+            background: linear-gradient(135deg, #080d19, #101b30);
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+        }
+
+        .about-text {
+            flex: 1;
+            max-width: 650px;
+        }
+
+        .about-text h3 {
+            font: 700 26px 'Montserrat', sans-serif;
             color: var(--blue);
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+
+        .about-image {
+            flex: 0 0 340px;
+            position: relative;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -14px;
+            left: 14px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--blue);
+            border-radius: 15px;
+            z-index: 0;
+        }
+
+        .about-image img {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+            object-position: center 30%;
+            border-radius: 15px;
+            border: 1px solid #334155;
+            box-shadow: 0 15px 40px rgba(0,0,0,.4);
+            transition: transform .35s;
+        }
+
+        .about-image img:hover {
+            transform: translateY(-5px);
         }
 
         /* =========================
@@ -251,104 +312,88 @@
         .card-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 24px;
+            gap: 22px;
         }
 
         .card {
-            background: linear-gradient(145deg, #152238, #0e1728);
-            border: 1px solid var(--border);
-            padding: 28px;
-            border-radius: 14px;
-            transition: 0.35s;
+            --card-color: var(--blue);
+
             position: relative;
             overflow: hidden;
+            padding: 26px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #152238, #0e1728);
+            border: 1px solid var(--border);
+            transition: transform .3s, border-color .3s, box-shadow .3s;
         }
 
         .card::before {
-            content: "";
+            content: '';
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 3px;
-            background: var(--card-color, var(--blue));
+            background: var(--card-color);
         }
 
         .card:hover {
-            transform: translateY(-8px);
-            border-color: var(--card-color, var(--blue));
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+            transform: translateY(-7px);
+            border-color: var(--card-color);
+            box-shadow: 0 12px 35px rgba(0,0,0,.28);
         }
 
         .card h3 {
-            color: var(--card-color, var(--blue));
-            font-family: 'Montserrat', sans-serif;
-            font-size: 18px;
-            margin-bottom: 12px;
+            color: var(--card-color);
+            font: 700 17px 'Montserrat', sans-serif;
+            margin-bottom: 10px;
         }
 
         .card p {
             color: var(--muted);
             font-size: 14px;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
-        /* Card accent colors */
+        /* CARD COLORS */
 
-        #education .card { --card-color: var(--purple); }
-        #skills .card { --card-color: var(--green); }
-        #achievements .card { --card-color: var(--gold); }
-        #projects .card { --card-color: var(--orange); }
-        #hobbies .card { --card-color: var(--pink); }
+        #education .card {
+            --card-color: var(--purple);
+        }
+
+        #skills .card {
+            --card-color: var(--green);
+        }
+
+        #achievements .card {
+            --card-color: var(--gold);
+        }
+
+        #projects .card {
+            --card-color: var(--orange);
+        }
+
+        #hobbies .card {
+            --card-color: var(--pink);
+        }
 
         /* =========================
-           ABOUT
+           SECTION BACKGROUNDS
         ========================= */
 
-        #about {
-            background: linear-gradient(180deg, #080d19, #101b30);
-        }
-
-        .about-text {
-            font-size: 16px;
-            line-height: 2;
-        }
-
-        /* =========================
-           EDUCATION
-        ========================= */
-
-        #education {
+        #education,
+        #achievements,
+        #contact {
             background: #0c1323;
         }
-
-        /* =========================
-           SKILLS
-        ========================= */
 
         #skills {
             background: linear-gradient(180deg, #0c1323, #101b25);
         }
 
-        /* =========================
-           ACHIEVEMENTS
-        ========================= */
-
-        #achievements {
-            background: #0c1323;
-        }
-
-        /* =========================
-           PROJECTS
-        ========================= */
-
         #projects {
             background: linear-gradient(180deg, #0c1323, #21180f);
         }
-
-        /* =========================
-           HOBBIES
-        ========================= */
 
         #hobbies {
             background: linear-gradient(180deg, #21180f, #1c1220);
@@ -365,7 +410,7 @@
         .goal-text {
             border-left: 4px solid var(--cyan);
             padding: 20px 25px;
-            background: rgba(34, 211, 238, 0.05);
+            background: rgba(34,211,238,.05);
             border-radius: 0 10px 10px 0;
         }
 
@@ -379,8 +424,7 @@
         }
 
         .motto {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(22px, 4vw, 35px);
+            font: 600 clamp(22px, 4vw, 35px)/1.5 'Playfair Display', Georgia, serif;
             color: var(--gold);
             max-width: 800px;
             margin: 0 auto 15px;
@@ -396,20 +440,16 @@
            CONTACT
         ========================= */
 
-        #contact {
-            background: #0c1323;
-        }
-
         .contact-card {
             background: #14213a;
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 25px;
-            max-width: 550px;
+            max-width: 600px;
         }
 
         .contact-card p {
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             color: var(--muted);
         }
 
@@ -421,6 +461,7 @@
 
         .contact-card a:hover {
             color: var(--purple);
+            text-decoration: underline;
         }
 
         /* =========================
@@ -428,7 +469,7 @@
         ========================= */
 
         footer {
-            padding: 30px 10%;
+            padding: 28px 10%;
             background: #060a13;
             text-align: center;
             border-top: 1px solid var(--border);
@@ -450,11 +491,11 @@
 
         @media (max-width: 900px) {
             header {
-                padding: 15px 5%;
+                padding: 14px 5%;
             }
 
             nav {
-                gap: 12px;
+                gap: 10px 13px;
             }
 
             nav a {
@@ -464,32 +505,44 @@
             section {
                 padding: 90px 7%;
             }
+
+            .about-container {
+                gap: 35px;
+            }
+
+            .about-image {
+                flex-basis: 290px;
+            }
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 700px) {
             header {
                 position: absolute;
                 flex-direction: column;
-                gap: 12px;
+                gap: 10px;
             }
 
             nav {
                 justify-content: center;
-                flex-wrap: wrap;
-                gap: 10px 15px;
-            }
-
-            nav a {
-                font-size: 11px;
             }
 
             .hero {
-                padding-top: 150px;
-                min-height: 100vh;
+                padding-top: 155px;
             }
 
-            .hero h2 {
-                font-size: 17px;
+            .about-container {
+                flex-direction: column-reverse;
+                align-items: flex-start;
+            }
+
+            .about-image {
+                width: min(100%, 340px);
+                flex: auto;
+                margin: 15px auto;
+            }
+
+            .about-image img {
+                height: 410px;
             }
 
             .card-container {
@@ -501,15 +554,14 @@
             }
         }
 
-        /* REDUCE MOTION FOR ACCESSIBILITY */
+        /* ACCESSIBILITY */
 
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
             *::after {
                 scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important;
+                transition-duration: .01ms !important;
             }
         }
 
@@ -518,7 +570,10 @@
 
 <body>
 
-    <!-- HEADER -->
+    <!-- =========================
+         HEADER / NAVIGATION
+    ========================= -->
+
     <header>
 
         <a href="#home" class="logo">ZJCA.</a>
@@ -538,7 +593,10 @@
 
     <main>
 
-        <!-- HOME -->
+        <!-- =========================
+             HOME
+        ========================= -->
+
         <section class="hero" id="home">
 
             <p class="hero-label">WELCOME TO MY PORTFOLIO</p>
@@ -563,192 +621,293 @@
 
         </section>
 
-        <!-- ABOUT -->
+        <!-- =========================
+             ABOUT ME
+        ========================= -->
+
         <section id="about">
 
             <p class="section-label">01 / INTRODUCTION</p>
+
             <h2 class="section-title">About Me</h2>
 
-            <div class="content about-text">
+            <div class="about-container">
 
-                <p>
-                    I am Zechariah Josh C. Acuña, an Information Technology
-                    student at the University of the Cordilleras.
-                    I am interested in technology, programming, and
-                    continuously improving my knowledge and skills.
-                </p>
+                <div class="about-text">
 
-                <p>
-                    I believe that learning is a continuous process.
-                    I strive to become a knowledgeable, responsible,
-                    and skilled IT professional.
-                </p>
+                    <h3>Hello! I'm Zechariah Josh Acuna.</h3>
+
+                    <p>
+                        I am an Information Technology student at the
+                        University of the Cordilleras, currently pursuing
+                        a Bachelor of Science in Information Technology
+                        majoring in Networking and Security.
+                    </p>
+
+                    <p>
+                        I am passionate about technology, programming,
+                        problem-solving, and continuously developing
+                        my knowledge and technical skills.
+                    </p>
+
+                    <p>
+                        Outside academics, I enjoy playing chess,
+                        musical instruments, juggling, and hiking.
+                        I also value discipline, perseverance,
+                        and continuous learning.
+                    </p>
+
+                    <p>
+                        My ambition is to become a skilled IT professional
+                        who can contribute to the continuously evolving
+                        world of technology.
+                    </p>
+
+                    <a href="#contact" class="btn">
+                        Contact Me →
+                    </a>
+
+                </div>
+
+                <!-- YOUR PROFILE PHOTO -->
+
+                <div class="about-image">
+
+                    <img
+                        src="images/profile.jpg"
+                        alt="Professional portrait of Zechariah Josh Acuna"
+                    >
+
+                </div>
 
             </div>
 
         </section>
 
-        <!-- EDUCATION -->
+        <!-- =========================
+             EDUCATION
+        ========================= -->
+
         <section id="education">
 
             <p class="section-label">02 / ACADEMIC BACKGROUND</p>
+
             <h2 class="section-title">Education</h2>
 
             <div class="card-container">
 
-                <div class="card">
-                    <h3>University of the Cordilleras</h3>
-                    <p>Bachelor of Science in Information Technology</p>
-                    <p>Major in Networking and Security</p>
-                    <p>First Year | 2026–Present</p>
-                </div>
+                <article class="card">
 
-                <div class="card">
+                    <h3>University of the Cordilleras</h3>
+
+                    <p>Bachelor of Science in Information Technology</p>
+
+                    <p>Major in Networking and Security</p>
+
+                    <p>First Year | 2026–Present</p>
+
+                </article>
+
+                <article class="card">
+
                     <h3>Benguet National High School</h3>
+
                     <p>Senior High School – STEM Strand</p>
+
                     <p>Junior High School</p>
+
                     <p>Graduated: 2026</p>
-                </div>
+
+                </article>
 
             </div>
 
         </section>
 
-        <!-- SKILLS -->
+        <!-- =========================
+             SKILLS
+        ========================= -->
+
         <section id="skills">
 
             <p class="section-label">03 / WHAT I CAN DO</p>
+
             <h2 class="section-title">Skills</h2>
 
             <div class="card-container">
 
-                <div class="card">
-                    <h3>Technical Skills</h3>
-                    <p>Programming Fundamentals</p>
-                    <p>Computer Troubleshooting</p>
-                    <p>Networking Fundamentals</p>
-                </div>
+                <article class="card">
 
-                <div class="card">
+                    <h3>Technical Skills</h3>
+
+                    <p>Programming Fundamentals</p>
+
+                    <p>Computer Troubleshooting</p>
+
+                    <p>Networking Fundamentals</p>
+
+                </article>
+
+                <article class="card">
+
                     <h3>Personal Skills</h3>
+
                     <p>Problem-Solving</p>
+
                     <p>Critical Thinking</p>
+
                     <p>Adaptability</p>
+
                     <p>Teamwork</p>
-                </div>
+
+                </article>
 
             </div>
 
         </section>
 
-        <!-- ACHIEVEMENTS -->
+        <!-- =========================
+             ACHIEVEMENTS
+        ========================= -->
+
         <section id="achievements">
 
             <p class="section-label">04 / MILESTONES</p>
+
             <h2 class="section-title">Achievements</h2>
 
             <div class="card-container">
 
-                <div class="card">
+                <article class="card">
+
                     <h3>Academic Excellence</h3>
+
                     <p>
                         Consistent academic honors from Junior High School
                         through Senior High School.
                     </p>
-                </div>
 
-                <div class="card">
+                </article>
+
+                <article class="card">
+
                     <h3>Chess Leadership</h3>
+
                     <p>
                         Former President of the Benguet National High
                         School Chess Club.
                     </p>
-                </div>
 
-                <div class="card">
+                </article>
+
+                <article class="card">
+
                     <h3>Chess Development</h3>
+
                     <p>
                         Accepted as a University of the Cordilleras
                         varsity chess trainee.
                     </p>
-                </div>
 
-                <div class="card">
+                </article>
+
+                <article class="card">
+
                     <h3>Science and Mathematics</h3>
+
                     <p>
                         Participated and earned awards in various
                         Science and Mathematics Month competitions.
                     </p>
-                </div>
+
+                </article>
 
             </div>
 
         </section>
 
-        <!-- PROJECTS -->
+        <!-- =========================
+             PROJECTS
+        ========================= -->
+
         <section id="projects">
 
             <p class="section-label">05 / MY WORK</p>
+
             <h2 class="section-title">Projects</h2>
 
             <div class="card-container">
 
-                <div class="card">
+                <article class="card">
+
                     <h3>Python Programming Projects</h3>
+
                     <p>
                         Academic programming exercises involving functions,
                         classes, loops, and decision-making structures.
                     </p>
-                </div>
 
-                <div class="card">
+                </article>
+
+                <article class="card">
+
                     <h3>Personal Portfolio</h3>
+
                     <p>
                         A personal website showcasing my background,
                         achievements, interests, and professional goals.
                     </p>
-                </div>
+
+                </article>
 
             </div>
 
         </section>
 
-        <!-- HOBBIES -->
+        <!-- =========================
+             HOBBIES
+        ========================= -->
+
         <section id="hobbies">
 
             <p class="section-label">06 / BEYOND TECHNOLOGY</p>
-            <h2 class="section-title">Hobbies & Interests</h2>
+
+            <h2 class="section-title">Hobbies &amp; Interests</h2>
 
             <div class="card-container">
 
-                <div class="card">
+                <article class="card">
                     <h3>♟ Chess</h3>
                     <p>Playing chess and improving strategic thinking.</p>
-                </div>
+                </article>
 
-                <div class="card">
+                <article class="card">
                     <h3>♫ Music</h3>
                     <p>Playing musical instruments.</p>
-                </div>
+                </article>
 
-                <div class="card">
+                <article class="card">
                     <h3>✦ Juggling</h3>
                     <p>Practicing coordination and concentration.</p>
-                </div>
+                </article>
 
-                <div class="card">
+                <article class="card">
                     <h3>⌁ Hiking</h3>
                     <p>Exploring nature and enjoying outdoor activities.</p>
-                </div>
+                </article>
 
             </div>
 
         </section>
 
-        <!-- GOALS -->
+        <!-- =========================
+             GOALS
+        ========================= -->
+
         <section id="goals">
 
             <p class="section-label">07 / MY FUTURE</p>
+
             <h2 class="section-title">My Goals</h2>
 
             <div class="content goal-text">
@@ -765,39 +924,51 @@
 
         </section>
 
-        <!-- MOTTO -->
+        <!-- =========================
+             MOTTO
+        ========================= -->
+
         <section id="motto">
 
             <p class="section-label">08 / GUIDING PRINCIPLE</p>
+
             <h2 class="section-title">My Motto</h2>
 
             <p class="motto">
-                "I can do all things through Christ who strengthens me."
+                “I can do all things through Christ who strengthens me.”
             </p>
 
             <p class="verse">PHILIPPIANS 4:13</p>
 
         </section>
 
-        <!-- CONTACT -->
+        <!-- =========================
+             CONTACT
+        ========================= -->
+
         <section id="contact">
 
             <p class="section-label">09 / GET IN TOUCH</p>
+
             <h2 class="section-title">Contact Me</h2>
 
             <div class="contact-card">
 
                 <p>
                     Facebook:
-                    <a href="https://www.facebook.com/"
-                       target="_blank"
-                       rel="noopener noreferrer">
+
+                    <a
+                        href="https://www.facebook.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         Zechariah Josh Acuna
                     </a>
                 </p>
 
                 <p>
                     Email:
+
                     <a href="mailto:zechariahjoshacuna@gmail.com">
                         zechariahjoshacuna@gmail.com
                     </a>
@@ -809,11 +980,15 @@
 
     </main>
 
-    <!-- FOOTER -->
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
     <footer>
 
         <p>
-            © 2026 <span>Zechariah Josh Acuna</span>
+            © 2026
+            <span>Zechariah Josh Acuna</span>
             | ZJCA. All Rights Reserved.
         </p>
 
