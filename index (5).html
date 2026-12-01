@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -951,17 +952,6 @@ opacity:1;
 transform:none;
 }
 }
-
-/* HOVER FIX: keeps hover movement after the reveal animation */
-
-.card.visible:hover,
-.contact-card.visible:hover{
-transform:translateY(-6px);
-}
-
-.timeline-item.visible:hover{
-transform:translateX(6px);
-}
 </style>
 </head>
 
@@ -982,7 +972,6 @@ transform:translateX(6px);
 <li><a href="#achievements">Achievements</a></li>
 <li><a href="#projects">Projects</a></li>
 <li><a href="#hobbies">Hobbies</a></li>
-<li><a href="#goals">Goals</a></li>
 <li><a href="#contact">Contact</a></li>
 </ul>
 </nav>
@@ -1021,7 +1010,7 @@ A Bachelor of Science in Information Technology student at the University of the
 <div class="about-content">
 
 <div class="about-image">
-<img src="images/04f025fc-a3b2-4e39-9aa5-e00331e137df.jpg" alt="Portrait of Zechariah Josh Acuna">
+<img src="./04f025fc-a3b2-4e39-9aa5-e00331e137df.jpg" alt="Portrait of Zechariah Josh Acuna">
 </div>
 
 <div class="about-text">
@@ -1224,8 +1213,8 @@ Programming activities and personal projects that demonstrate my developing tech
 <div class="card project-card">
 <div class="card-icon">🌐</div>
 <h3>Personal Portfolio</h3>
-<p>A responsive personal website that showcases my background, education, skills, achievements, interests, and projects using HTML, CSS, and JavaScript.</p>
-<span class="project-type">HTML / CSS / JavaScript</span>
+<p>A responsive personal website that showcases my background, education, skills, achievements, interests, and projects using HTML and CSS.</p>
+<span class="project-type">HTML / CSS / Web Development</span>
 </div>
 
 </div>
@@ -1268,14 +1257,24 @@ I enjoy playing chess because it helps me develop strategic thinking, patience, 
 </div>
 </div>
 
-<!-- PIANO -->
+<!-- PIANO - AUTOMATIC IMAGE PATH FALLBACK -->
 
 <div class="card hobby-card">
 
-<img src="images/music.jpg"
+<img
+src="music.jpg"
 alt="Playing piano"
+class="hobby-image"
 loading="lazy"
-class="hobby-image">
+onerror="
+if(this.dataset.try===undefined){
+this.dataset.try='1';
+this.src='./images/music.jpg';
+}else if(this.dataset.try==='1'){
+this.dataset.try='2';
+this.src='../music.jpg';
+}
+">
 
 <div class="hobby-content">
 
